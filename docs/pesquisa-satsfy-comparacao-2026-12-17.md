@@ -37,14 +37,14 @@ Renato Britto (satsfy): desenvolvedor de Bitcoin open source (rust-bitcoin, pago
 
 - Home de uma página só: Hero, Conversational Architecture, 2 projetos (PDF para grafo, helpdesk por voz), About, Recent Journey, Impact & Media, Expertise, Contact.
 - Páginas soltas: `/gecx/`, `/pix-golpe/`, `/ragas-lab/`, `/cv`, `/cv/pt`, `/cv/europass`, além das POCs em `public/` (farol a farol5, papel, gemini-cx-demo, claude-code, codex).
-- "Recent Journey" no ar começa em Contabilizei. **A Deloitte não aparece no site.** O título da aba no ar é "Eduardo Ritter — Developer & Creative"; no código está "Staff AI Engineer".
+- "Recent Journey" no ar começa em Contabilizei. O título da aba no ar é "Eduardo Ritter — Developer & Creative"; no código está "Staff AI Engineer".
 - Sem `meta description`, sem `og:image` e sem RSS. Link compartilhado sai sem imagem e sem resumo.
 - Redes: só LinkedIn, GitHub e e-mail.
 - Os POCs não têm página de história. Os do Farol só existem como app.
 
 ## O que vale trazer (proposta, por ordem de valor/esforço)
 
-- [ ] 1. **Corrigir o básico do topo**: cargo atual (Applied AI Engineer / Forward Deployed na Deloitte), uma frase de quem sou, foto. Pôr a Deloitte no "Recent Journey". Igualar o título da aba.
+- [ ] 1. **Corrigir o básico do topo**: uma frase de quem sou, foto, título da aba igual ao do código. **Nada do emprego atual** (decisão do Eduardo, 17/12/2026).
 - [ ] 2. **SEO e cartão social**: `description`, `og:image`, `twitter:card` e `canonical` em todas as páginas. Gerar uma imagem 1200×630 por página.
 - [ ] 3. **Página Projetos em cartões**: título, data, selo PT/EN, tempo de leitura, tags, capa. Um cartão por POC (Farol 4, GECX, Pix golpe, Ragas lab, PDF para grafo, helpdesk por voz, Papel).
 - [ ] 4. **Uma história por projeto**, no molde do Mapa do Roubo: problema, como fiz, números, o que quebrou e como resolvi. Começar pelo Farol 4 (QR RGB), que já tem testes e problemas reais anotados.
@@ -54,6 +54,51 @@ Renato Britto (satsfy): desenvolvedor de Bitcoin open source (rust-bitcoin, pago
 - [ ] 8. **RSS** para os posts de projeto.
 - [ ] 9. **Mais redes** na linha de contato, só as que o Eduardo usa de fato (YouTube? X?). Decisão dele.
 - [ ] 10. Busca no site. Baixa prioridade.
+
+## Decisão de 17/12/2026: nada do emprego atual no site
+
+O Eduardo pediu para não colocar nada do emprego atual. Vale para home, diário e projetos.
+
+Achado: o site e o repositório público **já mostram** o emprego atual hoje. Não mexi em nada disso; depende de decisão dele.
+
+| Onde | O que aparece |
+|---|---|
+| `/cv` e `/cv/pt` (no ar) | Cargo, nomes de clientes, telefone e e-mail do emprego atual |
+| `/cv/europass` (no ar) | Experiência no emprego atual |
+| Repositório público, pasta `docs/` | `pesquisa-drp-projetos-2026-12-11.md` (ID de perfil e e-mail do emprego atual), `PLANO-cv-digit.md` |
+| Mensagens de commit públicas | 16 commits desde 01/11 citam o emprego atual, o portal interno ou clientes |
+
+## Diário de commits: dados reais (consulta de 17/12/2026)
+
+Fonte: API do GitHub (`contributionsCollection` e busca de commits com `is:public`).
+
+| Número | Valor |
+|---|---|
+| Contribuições no último ano (calendário público) | 11.065 |
+| Delas em repositórios privados | 10.827 |
+| Commits públicos no último ano | 219 |
+| Commits públicos desde 01/11 | 106, em 3 repositórios: site (62), tpyo-mcp (23), ragas-lab (15) |
+| Depois do filtro (sem emprego atual, clientes, `docs(cv)` e merges) | 56 |
+
+- O calendário público do GitHub mostra só a contagem dos privados, sem nome de repositório. Ele não expõe o trabalho do emprego atual.
+- O `Obsidian-Vault` é privado. Ele aparece na busca autenticada, mas não aparece para visitantes.
+- Exemplo pronto: `docs/mockups/exemplo-diario-commits.html` (prints `exemplo-diario-commits.png` e `-2.png`). Gerador: `docs/mockups/gerar-exemplo-diario.py`.
+- Regras do filtro: só repositório público; tirar mensagens com as palavras da lista local `docs/mockups/bloqueio.local.txt` (fora do Git); tirar `docs(cv)` e merges; nome do projeto pelo escopo do commit (`feat(farol4)` vira "Farol 4").
+- Problema: mensagens misturam português e inglês. Para o diário ficar bonito, escrever commits num idioma só daqui para a frente.
+
+## O que ele tem e nós não tínhamos pensado
+
+| Ideia dele | Como ficaria no nosso |
+|---|---|
+| Selo "AI Assisted Writing · Claude" no texto escrito com IA | Selo honesto nos posts feitos com Claude. Combina com o tema do site (IA) |
+| Post de método: "PR Review Checklist", lista de livros técnicos | Posts com as regras que você já usa: como trabalho com subagentes, loop engineering, revisão com crítico independente, checklist de avaliação de RAG |
+| Blog de Ideias separado do técnico | Publicar uma parte das suas Ideias do Obsidian (só as que você escolher) |
+| Projeto curto com "como confirmar o dado" (Find Mass: hora, fonte e data de conferência) | Mostrar nos projetos "o que confere e o que não confere", como você já faz nas notas |
+| Press com alcance medido dos próprios posts (472 mil views) | Página Impacto com números dos seus posts no LinkedIn e das palestras |
+| Post fixado no topo (PINNED) e "More Posts" no fim de cada post | Fixar o melhor projeto; ligar um post ao próximo |
+| RSS por seção | RSS dos projetos |
+| TCC como página de projeto (95 min de leitura) | Seu MBA ou o projeto da NASA Space Apps como página longa |
+| Botão flutuante "Back" | Voltar em páginas longas |
 
 ## O que não trazer
 
