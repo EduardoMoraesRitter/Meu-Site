@@ -141,6 +141,7 @@ Em ordem de prioridade. Os ganhos são estimativas da pesquisa, não medições 
 3. **Mais de um QR por canal em tela grande** (dois ou quatro por quadro), com opção na interface. Estimativa: até 2× (ou 4×) de monitor para celular. Depende de o leitor achar vários códigos por imagem.
 4. **Aumentar o teto de quadros/s:** o controle hoje vai até 12. Com câmera de 60 fps (`exact: 60`, quando o aparelho aceita), dá para ir a 24–30. Precisa de teste em celular.
 5. ~~Subir a velocidade sozinho~~: feito (controle automático, opção "Velocidade automática", ligada por padrão). Tem testes de unidade; o teste ponta a ponta ficou para o celular real ([`docs/teste-controlador-2026-11-13.md`](docs/teste-controlador-2026-11-13.md)).
+   - **Corrigido em 17/12/2026:** o controle só descia (chegava a 2–3 quadros/s e não subia). Agora ele mede blocos novos por segundo, testa um passo e só fica com ele se render mais. Não grava mais teto por aparelho. Detalhes e testes: [`docs/PLANO-farol4-velocidade-so-desce.md`](docs/PLANO-farol4-velocidade-so-desce.md).
 6. **Leitura em resolução menor quando o QR estiver grande.** Na bancada, meia resolução cortou o tempo de leitura pela metade e manteve os três canais. Não testado no celular, onde QR pequeno pode deixar de ser lido.
 7. **Fountain code (LT ou wirehair) para o modo sem canal de retorno.** Não ajuda com o retorno ligado; sem retorno, corta o tempo final. Esforço médio a grande.
 8. **Compressão gzip quando o arquivo encolher** (`CompressionStream`). Zero em vídeo, foto e ZIP; grande em texto.

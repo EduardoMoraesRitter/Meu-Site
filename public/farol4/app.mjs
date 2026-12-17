@@ -11,10 +11,10 @@ import {Receiver,readMeta,ranges,parseRanges,newPairCode,MAX_BYTES} from './prot
 import {ReturnChannel} from './realtime.mjs?v=20261118-5';
 
 import {analyzeFrame,autoZoom,framing} from './camera.mjs?v=20261113-1';
-import {EventRate,screenDetail,confirmedDetail,readDetail} from './speed-meter.mjs?v=20261113-1';
+import {EventRate,screenDetail,confirmedDetail,readDetail} from './speed-meter.mjs?v=20261217-1';
 import {overlayQuad,overlayState,drawOverlay} from './qr-overlay.mjs?v=20261113-1';
 import {speedAdvice,adviceBadge,clampFps,FPS_MIN,FPS_MAX} from './speed-advice.mjs?v=20261118-1';
-import {newControlState,decideSpeed} from './speed-controller.mjs?v=20261113-6';
+import {newControlState,decideSpeed} from './speed-controller.mjs?v=20261217-1';
 import {splitChannels,packetsFrom,isBinaryPacket} from './scan-decode.mjs?v=20261204-1';
 
 import {readPair,pairLink,pairFromLink} from './pairing.mjs?v=20261204-1';
@@ -404,7 +404,7 @@ function updateTiming(){
     if(rate>0)speed=rate>=1024?`${(rate/1024).toFixed(1)} KiB/s`:`${Math.round(rate)} B/s`;
 
     else if(stalled)speed='0 B/s';
-    detail=readDetail({reads:readRate.perSecond(performance.now()),rate,bs:meta.bs});
+    detail=readDetail({scans:scanRate.perSecond(performance.now()),reads:readRate.perSecond(performance.now()),rate,bs:meta.bs});
 
   }
 
@@ -438,8 +438,8 @@ function currentFps(){return Number($('fps').value);}
 // Automatic speed control state (sender side), kept per receiving device.
 let speedCtl=null;
 function deviceId(){try{let id=localStorage.getItem('farol4-device');if(!id){id=crypto.randomUUID();localStorage.setItem('farol4-device',id);}return id;}catch{return 'anon';}}
-function loadCeiling(id){try{const map=JSON.parse(localStorage.getItem('farol4-speed-profiles')||'{}');return Number.isInteger(map[id])?map[id]:null;}catch{return null;}}
-function saveCeiling(id,ceiling){try{const map=JSON.parse(localStorage.getItem('farol4-speed-profiles')||'{}');map[id]=ceiling;localStorage.setItem('farol4-speed-profiles',JSON.stringify(map));}catch{}}
+// The old version kept a per-device ceiling that only went down. Each transfer now finds its own level.
+try{localStorage.removeItem('farol4-speed-profiles');}catch{}
 // Sender only: change the frame rate without restarting the transfer, then tell the receiver.
 function setFps(value,why=''){
   const fps=clampFps(value);if(fps===currentFps())return false;
@@ -1093,11 +1093,13 @@ function onControl(m){
     }
     // Automatic speed: the receiver's own measurements decide whether to go up or down.
     if(timer&&$('autoSpeed').checked&&m.cameraActive===true&&m.paused===false&&typeof m.device==='string'&&m.device.length<=64){
-      if(!speedCtl||speedCtl.device!==m.device)speedCtl={device:m.device,state:newControlState(currentFps(),loadCeiling(m.device))};
-      speedCtl.state={...speedCtl.state,fps:currentFps()};
-      const full=!sender.remotePlan||sender.repairs.length>=3*currentFps();const r=decideSpeed(speedCtl.state,{fresh:Number(m.fresh)||0,stalled:!!m.stalled,active:full},performance.now());
+      if(!speedCtl||speedCtl.device!==m.device)speedCtl={device:m.device,state:newControlState(currentFps())};
+      const clock=performance.now(),before=currentFps();
+      const full=!sender.remotePlan||sender.repairs.length>=3*before;
+      const r=decideSpeed(speedCtl.state,{fresh:Number(m.fresh)||0,stalled:!!m.stalled,active:full,fps:before,shown:screenFrames.perSecond(clock)},clock);
       speedCtl.state=r.state;
-      if(r.fps!==currentFps()){saveCeiling(m.device,r.state.ceiling);setFps(r.fps,r.reason==='up'?`O receptor está acompanhando: velocidade sobe para ${r.fps} quadros/s.`:`O receptor está ficando para trás: velocidade cai para ${r.fps} quadros/s.`);}
+      if(r.fps!==before)setFps(r.fps,{up:`Testando mais velocidade: ${r.fps} quadros/s.`,down:`O receptor perde muitos QR: testando ${r.fps} quadros/s.`,back:`${before} quadros/s não trouxe mais blocos: voltando para ${r.fps} quadros/s.`}[r.reason]||`Velocidade: ${r.fps} quadros/s.`);
+      else if(r.reason==='screen')notice(`A tela só consegue mostrar ${Math.round(screenFrames.perSecond(clock))} quadros/s: a velocidade não sobe além disso.`);
     }
     feedbackPeer=m.from;peerLastSeen=Date.now();updateLinkStatus();$('nextBlock').textContent=sender.repairs.length?sender.repairs[0]+1:'Aguardando verificação';$('connectionStatus').textContent=m.stalled?'Receptor sem blocos novos · fila de recuperação atualizada':'Receptor conectado · recuperação automática ativa';
 

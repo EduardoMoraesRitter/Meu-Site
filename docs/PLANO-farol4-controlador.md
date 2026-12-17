@@ -4,7 +4,9 @@ Pedido (13/11/2026): a velocidade deve se ajustar sozinha ao que cada celular ag
 
 Versão boa guardada: tag `farol4-600-12` (bloco 600, 12 quadros/s), no `main` em `f6ed669`.
 
-## Como funciona
+> **Substituído em 17/12/2026.** A regra abaixo fazia a velocidade só descer. A regra nova está em `docs/PLANO-farol4-velocidade-so-desce.md`.
+
+## Como funcionava (até 16/12/2026)
 
 - O receptor mede blocos novos aceitos por segundo e manda para o transmissor, junto com um identificador do aparelho (`device`, guardado no navegador do receptor).
 - O transmissor calcula a eficiência: blocos novos ÷ blocos que os quadros atuais poderiam trazer (3 canais, com 1 quadro de metadados a cada 12).

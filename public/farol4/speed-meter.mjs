@@ -20,8 +20,10 @@ export function screenDetail({frames,codes,bs}){
 export function confirmedDetail({rate,bs}){
   return rate>0?`No receptor: ${one(rate/bs)} blocos/s · ${perMinute(rate)}`:'';
 }
-// Receiver: how many QR codes the camera reads, and how many of them are new data.
-export function readDetail({reads,rate,bs}){
-  if(!(reads>0))return '';
-  return `Leitura: ${one(reads)} QR/s`+(rate>0?` · ${one(rate/bs)} blocos novos/s · ${perMinute(rate)}`:' · nenhum bloco novo');
+// Receiver: camera images analysed, QR codes read, and how many of them are new data.
+// Few images/s points at the phone's processor; many images and few new blocks, at the reading itself.
+export function readDetail({scans=0,reads,rate,bs}){
+  const camera=scans>0?`Câmera: ${one(scans)} imagens/s · `:'';
+  if(!(reads>0))return scans>0?`${camera}nenhum QR lido`:'';
+  return `${camera}Leitura: ${one(reads)} QR/s`+(rate>0?` · ${one(rate/bs)} blocos novos/s · ${perMinute(rate)}`:' · nenhum bloco novo');
 }

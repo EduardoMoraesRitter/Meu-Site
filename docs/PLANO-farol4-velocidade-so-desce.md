@@ -33,9 +33,34 @@ Causas:
 ## Checklist
 
 - [ ] Eduardo: confirmar o que "tá em 10, ele nada 3" quer dizer (controle em 10 e tela mostrando 3, ou outra coisa)
-- [ ] Teto aprendido: deixar de ser permanente (vale só para a sessão, ou expira e volta a testar para cima)
-- [ ] Trocar o critério: medir blocos novos por segundo. Testar subir; se o ganho não vier, voltar. Descer só se descer aumentar os blocos novos por segundo
-- [ ] Usar a velocidade medida na tela na conta, não a escolhida
-- [ ] Mostrar no receptor varreduras/s e blocos novos/s, para separar CPU de qualidade de leitura
-- [ ] Só depois disso: ler dois quadros ao mesmo tempo (fila de 2) se a medida mostrar CPU como gargalo
-- [ ] Testes de unidade para os casos da tabela acima (o atual chega a 2; o novo não pode)
+- [x] Teto aprendido deixou de ser permanente. O app apaga a chave antiga `farol4-speed-profiles` ao abrir. Cada transferência acha o próprio nível.
+- [x] Novo critério em `speed-controller.mjs`: mede blocos novos por segundo (média de 2 relatórios, depois de 5,5 s da última troca). Testa um passo e só fica com ele se render pelo menos 5% a mais. Se não render, volta e espera 30 s (60, 120, até 240 s se falhar de novo). Prefere subir. Só testa descer quando o receptor lê menos de 70% dos QR mostrados.
+- [x] A conta usa os quadros/s medidos na tela. Se a tela mostra menos de 85% do pedido, não sobe e avisa.
+- [x] Receptor mostra "Câmera: N imagens/s" antes da leitura de QR/s e blocos novos/s.
+- [x] Testes de unidade: 13 casos em `tests/farol4-speed-controller.test.mjs`. Contra o controle antigo, 4 deles falham (cai para 2). Suíte farol4: 133 passam, 1 pulado.
+- [x] Teste na página (Chrome, servidor local, receptor simulado por mensagens): ver resultados abaixo.
+- [ ] Teste com dois celulares (Eduardo)
+- [ ] Só depois disso: ler dois quadros ao mesmo tempo (fila de 2), se "Câmera: N imagens/s" ficar abaixo de cerca de 2 × a velocidade do envio
+
+## Resultados (17/12/2026)
+
+Simulação, 5 min, um relatório a cada 3 s:
+
+| Celular simulado | Antes | Agora |
+|---|---|---|
+| Lê 65% dos QR em qualquer velocidade | cai para 2 em 28 s | fica em 12; média 21,0 blocos/s, contra 21,5 do ideal (as sondagens para baixo custam ~2%) |
+| Bom, começando em 3 | teto salvo segurava | sobe para 12 em 78 s |
+| Aguenta 6 e perde dados acima disso, começando em 12 | — | 12 → 10 → 8 → 6, testa 4 e 7, fica em 6 |
+
+Página real no Chrome (transmissor de verdade; receptor simulado mandando relatórios a cada 1 s):
+
+- Leitura de 65%: testou 10 duas vezes, voltou para 12 nas duas. Nunca ficou abaixo de 10. Avisos mostrados: "O receptor perde muitos QR: testando 10 quadros/s." e "10 quadros/s não trouxe mais blocos: voltando para 12 quadros/s."
+- Celular bom, controle posto em 3: subiu 3 → 12 em 100 s (uma tentativa de 10 para 11 não rendeu na primeira vez e foi refeita 30 s depois).
+- A chave antiga do teto sumiu ao recarregar a página. Nenhum erro no console.
+
+Limites: nada disso foi medido com câmera de verdade. O receptor foi simulado. O ruído real das medidas no celular pode fazer o controle trocar de passo mais vezes.
+
+## Comportamento a saber
+
+- Mexer no controle deslizante reinicia o controle automático, e ele volta a testar na hora. Os botões "Mais devagar" e "Mais rápido" seguram a escolha por 30 s antes de o automático voltar a testar.
+- A regra de travamento (8 s sem bloco novo corta 30%) continua. Depois dela o controle espera 30 s e volta a subir; antes, o teto gravado impedia.

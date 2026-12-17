@@ -18,6 +18,8 @@ test('speed texts use QR per second and data per minute',()=>{
  assert.equal(readDetail({reads:12,rate:3800,bs:400}),'Leitura: 12 QR/s · 9.5 blocos novos/s · 228 kB/min');
  assert.equal(readDetail({reads:6,rate:0,bs:400}),'Leitura: 6.0 QR/s · nenhum bloco novo');
  assert.equal(readDetail({reads:0,rate:0,bs:400}),'');
+ assert.equal(readDetail({scans:26,reads:12,rate:3800,bs:400}),'Câmera: 26 imagens/s · Leitura: 12 QR/s · 9.5 blocos novos/s · 228 kB/min');
+ assert.equal(readDetail({scans:8,reads:0,rate:0,bs:400}),'Câmera: 8.0 imagens/s · nenhum QR lido');
 });
 test('QR corners map onto the letterboxed camera preview',()=>{
  const location={topLeftCorner:{x:100,y:100},topRightCorner:{x:300,y:100},bottomRightCorner:{x:300,y:300},bottomLeftCorner:{x:100,y:300}};
