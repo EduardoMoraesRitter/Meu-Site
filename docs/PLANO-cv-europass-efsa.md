@@ -24,7 +24,7 @@ desfeita e o commit dela (`2c23815`) saiu da branch sem ir para o `main`.
 ## Itens
 
 - [x] Renderizar o modelo e o Europass atual em imagem e medir fontes, cores e posições
-- [x] Reescrever `src/pages/cv/europass.astro` no padrão EFSA, sem inventar dados (sem data de nascimento, gênero, cidade da Deloitte nem datas por projeto). Novo: "About me" em terceira pessoa, montado só com fatos que já estavam no currículo; BrandLovrs e XP agrupados como no modelo (`[datas] cargo`); "Honours and awards" no estilo de "Certifications"
+- [x] Reescrever `src/pages/cv/europass.astro` no padrão EFSA, sem inventar dados (sem data de nascimento, gênero, cidade do escritório nem datas por projeto). Novo: "About me" em terceira pessoa, montado só com fatos que já estavam no currículo; BrandLovrs e XP agrupados como no modelo (`[datas] cargo`); "Honours and awards" no estilo de "Certifications"
 - [x] Gerar o PDF novo em `public/cv-files/Eduardo-Ritter-Europass-EN.pdf`: 3 páginas (antes 4), fontes ArialMT e Arial-BoldMT, número da página no rodapé
 - [x] Comparar os prints lado a lado: [`p1`](europass-efsa-comparacao-p1-2026-11-27.png) e [`p2-p3`](europass-efsa-comparacao-p2-p3-2026-11-27.png). Medido: mesmo recuo do texto do modelo (39 pt), mesmas fontes e tamanhos (nome 16 pt, título 11 pt, texto 10 pt, datas 9 pt). Corrigido: o nome ficava 14 pt mais baixo que no modelo
 - [x] Commitar, subir e conferir o PDF no ar: commit `2ef07de`; o PDF baixado do site é idêntico ao gerado (27/11/2026)
@@ -34,7 +34,7 @@ desfeita e o commit dela (`2c23815`) saiu da branch sem ir para o `main`.
 
 ## Ajustes de habilidades confirmados pelo Eduardo (04/12/2026)
 
-Fonte: respostas do Eduardo no chat e o LinkedIn dele (lido em 04/12/2026). O LinkedIn fica como está, com a Contabilizei; o Europass mantém a Deloitte como emprego atual.
+Fonte: respostas do Eduardo no chat e o LinkedIn dele (lido em 04/12/2026). O LinkedIn fica como está, com a Contabilizei; o Europass mantém o emprego atual.
 
 - [x] Vertex AI na linha de ferramentas do Google Cloud (o LinkedIn liga o Vertex AI à Contabilizei)
 - [x] Medição de embeddings para o casamento entre criadores e marcas (BrandLovrs)
@@ -46,9 +46,9 @@ Fonte: respostas do Eduardo no chat e o LinkedIn dele (lido em 04/12/2026). O Li
 
 Arquivo do Eduardo: `Downloads\Eduardo-Ritter-Europass-EN-Portugal-AI-ML-LGPD-Updated.pdf` (feito a partir da versão do site de 27/11 e editado num editor de PDF). O site passa a ser a fonte única: o conteúdo do PDF foi levado para `src/pages/cv/europass.astro`.
 
-- [x] Contato: telefone +351 934 622 059, e-mail eritter@deloitte.pt, endereço Portugal
+- [x] Contato: telefone +351 934 622 059, e-mail do trabalho, endereço Portugal
 - [x] "About me" com o texto do Eduardo
-- [x] Linha de abertura da Deloitte: agentes em produção com Vertex AI e Databricks; dados de clientes alinhados à LGPD
+- [x] Linha de abertura do emprego atual: agentes em produção com Vertex AI e Databricks; dados de clientes alinhados à LGPD
 - [x] Digital skills com o texto do Eduardo (LoRA marcado como "test projects"; Databricks na lista de ferramentas)
 - [x] Mantidos os itens confirmados hoje, que o PDF do Eduardo não tinha por ser anterior: medição de embeddings (BrandLovrs), LGPD desde a XP, Scrum e Kanban desde 2014
 - [x] Conferido: cada frase do "About me" do PDF está na página; 3 páginas
@@ -57,8 +57,8 @@ Arquivo do Eduardo: `Downloads\Eduardo-Ritter-Europass-EN-Portugal-AI-ML-LGPD-Up
 
 Pedido do Eduardo: "agora vamos ajustar o que falta". O Europass é a fonte única; os dois CVs recebem o que só estava nele.
 
-- [x] Contato: Portugal, +351 934 622 059, eritter@deloitte.pt (no lugar do telefone e e-mail do Brasil)
-- [x] Deloitte: frase dos agentes em produção com Vertex AI e Databricks e dos dados de clientes alinhados à LGPD
+- [x] Contato: Portugal, +351 934 622 059, e-mail do trabalho (no lugar do telefone e e-mail do Brasil)
+- [x] Emprego atual: frase dos agentes em produção com Vertex AI e Databricks e dos dados de clientes alinhados à LGPD
 - [x] Habilidades: LoRA marcado como projeto de teste, como no Europass
 - [x] Habilidades: linha nova de segurança de IA e privacidade (salvaguardas contra prompt injection, revisão de viés, LGPD desde a XP, testes de prompt injection desde a Contabilizei, medição de embeddings na BrandLovrs) e de forma de trabalho (Scrum e Kanban desde 2014)
 - [x] O resumo em primeira pessoa de cada CV fica como está (é o texto do Eduardo, em outro estilo)

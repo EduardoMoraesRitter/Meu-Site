@@ -10,7 +10,7 @@ Decisão do Eduardo: o LinkedIn não muda (fica com a Contabilizei). O Europass 
 
 | Item | LinkedIn | Europass |
 |---|---|---|
-| Emprego atual | Staff AI Engineer, Contabilizei (jun/2025 até hoje). Sem Deloitte | Applied AI Engineer, Deloitte (2026 até hoje). Contabilizei 06/2025–06/2026 |
+| Emprego atual | Staff AI Engineer, Contabilizei (jun/2025 até hoje). Sem o emprego atual | Applied AI Engineer no emprego atual (2026 até hoje). Contabilizei 06/2025–06/2026 |
 | Local | São Paulo e Região | Portugal |
 | Título | Forward Deployed Engineer · Staff AI · LLMs · RAG · GraphRAG · AI Agents · MCP · Evals · Fine-Tuning · Knowledge Graphs · Ontology · Python · Golang · GCP · AWS | Applied AI Engineer |
 
@@ -42,7 +42,7 @@ Decisão do Eduardo: o LinkedIn não muda (fica com a Contabilizei). O Europass 
 
 | Área | O que só o Europass tem |
 |---|---|
-| Experiência | Deloitte, com EDP, Nós e Sonai; agentes em produção com **Vertex AI e Databricks**; dados de clientes alinhados à LGPD |
+| Experiência | Emprego atual, com 3 clientes; agentes em produção com **Vertex AI e Databricks**; dados de clientes alinhados à LGPD |
 | Segurança e privacidade | Salvaguardas contra **prompt injection** (limites de instrução, permissões de ferramentas, proteção de dados sensíveis, validação de saída); **revisão e mitigação de viés**; **LGPD desde a XP** |
 | Dados e análise | Bloco inteiro: dashboards em **Power BI, Looker, Tableau e Qlik**; **Excel e Power Query**; **dbt**; práticas de qualidade de dados (validação, reconciliação, linhagem); catálogos (**Glue Data Catalog, Unity Catalog, Dataplex**) |
 | Ferramentas | **Rust, TypeScript**, Terraform, Docker, GitHub Actions, Agent Studio, GECX |

@@ -33,3 +33,6 @@ legacy/
 implementation_plan.md
 # lista local de palavras bloqueadas no diario
 docs/mockups/bloqueio.local.txt
+
+# notas com dados do emprego atual, fora do repositorio publico
+docs-privado/

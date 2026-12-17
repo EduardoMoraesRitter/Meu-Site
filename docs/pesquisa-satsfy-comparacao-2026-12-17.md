@@ -59,14 +59,15 @@ Renato Britto (satsfy): desenvolvedor de Bitcoin open source (rust-bitcoin, pago
 
 O Eduardo pediu para não colocar nada do emprego atual. Vale para home, diário e projetos.
 
-Achado: o site e o repositório público **já mostram** o emprego atual hoje. Não mexi em nada disso; depende de decisão dele.
+Segunda decisão (17/12/2026): o emprego atual fica **só no Europass e no CV em português**. A versão em inglês (para os EUA) fica sem ele.
 
-| Onde | O que aparece |
-|---|---|
-| `/cv` e `/cv/pt` (no ar) | Cargo, nomes de clientes, telefone e e-mail do emprego atual |
-| `/cv/europass` (no ar) | Experiência no emprego atual |
-| Repositório público, pasta `docs/` | `pesquisa-drp-projetos-2026-12-11.md` (ID de perfil e e-mail do emprego atual), `PLANO-cv-digit.md` |
-| Mensagens de commit públicas | 16 commits desde 01/11 citam o emprego atual, o portal interno ou clientes |
+| Onde | Antes | Feito |
+|---|---|---|
+| `/cv` (inglês, EUA) e o PDF EN | Cargo, clientes, e-mail do trabalho | - [x] Tirado. E-mail trocado por contato@eduardoritter.com. PDF refeito |
+| `/cv/pt` | Cargo e clientes | Fica (decisão do Eduardo) |
+| `/cv/europass` | Emprego atual | Fica (decisão do Eduardo) |
+| `docs/` do repositório público | Pesquisa do portal interno, plano do CV com dados do portal, print dos 3 CVs | - [x] 3 arquivos movidos para `MeuSite/docs-privado/` (fora do Git, no `.gitignore`). Nomes trocados por "emprego atual" em 4 outros arquivos |
+| Mensagens de commit e histórico do Git | 16 commits citam o emprego atual | Não mexido. Apagar exigiria reescrever o histórico do `main` |
 
 ## Diário de commits: dados reais (consulta de 17/12/2026)
 

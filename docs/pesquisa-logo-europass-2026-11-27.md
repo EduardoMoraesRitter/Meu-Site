@@ -15,7 +15,7 @@ Europass em inglês.
 | Guias de terceiros confirmam? | Sim. Descrevem a mesma opção de remover o logo, que entra por padrão na primeira página | https://www.careeraddict.com/create-a-europass-cv · https://www.cvwizard.com/uk/articles/europass-cv · https://www.youtube.com/watch?v=vtGvHsHxov8 |
 | A ajuda oficial fala do logo? | Não. O FAQ oficial confirma a etapa de escolha de modelo, mas não cita o logo | https://europass.europa.eu/en/faq?page=1 |
 | Existe regra de uso do logo Europass? | Não achei regra própria do logo Europass. O aviso legal da UE diz que logos e marcas ficam fora da política de reúso da Comissão | https://european-union.europa.eu/legal-notice_en |
-| A DIGIT exige o formato ou o logo Europass no CV de consultor? | Não achei essa exigência. Os resultados eram de seleção de pessoal, não de contrato-quadro de consultoria. A regra exata fica nos documentos do concurso, que a Deloitte tem | https://ted.europa.eu/en/notice/34868-2026/pdf |
+| A DIGIT exige o formato ou o logo Europass no CV de consultor? | Não achei essa exigência. Os resultados eram de seleção de pessoal, não de contrato-quadro de consultoria. A regra exata fica nos documentos do concurso, que o empregador tem | https://ted.europa.eu/en/notice/34868-2026/pdf |
 
 ## Limites
 
@@ -26,4 +26,4 @@ Europass em inglês.
 ## Decisão aplicada
 
 - Logo removido de `src/pages/cv/europass.astro`. A faixa azul do topo, os títulos e o resto do padrão EFSA continuam.
-- Se a Ines pedir o logo de volta, usar o arquivo oficial do modelo em Word da Deloitte, e não um desenho.
+- Se a Ines pedir o logo de volta, usar o arquivo oficial do modelo em Word do empregador, e não um desenho.

@@ -45,7 +45,7 @@ Explicação dos termos dos 19 requisitos que não estão claros, com o paralelo
 | Termo | O que é | Paralelo possível |
 |---|---|---|
 | **OWASP Top 10 for LLM Applications** | Lista dos 10 maiores riscos de aplicações com LLM. Inclui **prompt injection**, **vazamento de dados sensíveis**, **saída insegura** e **agência excessiva** (o agente com permissão demais) | **Paralelo forte:** seus testes de prompt injection, permissões de ferramentas, proteção de dados sensíveis e validação de saída são itens dessa lista. Se os testes cobriram essas categorias, dá para citar OWASP |
-| Gestão de segredos | Chaves de API e senhas guardadas num cofre (Secret Manager, Key Vault), nunca no código | Deploys no Google Cloud na Contabilizei e na Deloitte, se usaram o Secret Manager |
+| Gestão de segredos | Chaves de API e senhas guardadas num cofre (Secret Manager, Key Vault), nunca no código | Deploys no Google Cloud na Contabilizei e no emprego atual, se usaram o Secret Manager |
 | **MITRE ATLAS** | Catálogo de ataques a sistemas de IA, no estilo do MITRE ATT&CK | Só se você estudou |
 
 ## 6. Regulação e risco de IA (requisito #17)
