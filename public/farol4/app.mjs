@@ -464,7 +464,7 @@ function updateSpeedControl(){
   const fps=currentFps(),adviceFresh=!!timer&&Date.now()-lastAdviceAt<12000;
   $('sendFpsLabel').textContent=`${fps} quadros/s`;$('sendSlower').disabled=fps<=FPS_MIN;$('sendFaster').disabled=fps>=FPS_MAX;
   const auto=$('autoSpeed').checked;
-  $('sendSpeedAdvice').textContent=auto?'Automático ligado: a velocidade sobe e desce sozinha conforme o receptor lê. Os botões continuam valendo para ajuste manual.':adviceFresh?lastAdvice.text:timer?'Sem medidas do receptor: o conselho de velocidade precisa da sala conectada e da câmera lendo.':'';
+  $('sendSpeedAdvice').textContent=auto?'Automático: sobe e desce conforme o receptor lê. Os botões ajustam à mão.':adviceFresh?lastAdvice.text:timer?'Sem medidas do receptor: o conselho de velocidade precisa da sala conectada e da câmera lendo.':'';
   $('sendSpeedAdvice').dataset.advice=auto?'auto':adviceFresh?lastAdvice.action:'wait';
   const known=!!peerSpeed&&connection.ready&&Date.now()-peerSpeed.at<12000;
   $('receiveFpsLabel').textContent=known?`${peerSpeed.fps} quadros/s`:'—';

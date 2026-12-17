@@ -64,3 +64,22 @@ Limites: nada disso foi medido com câmera de verdade. O receptor foi simulado. 
 
 - Mexer no controle deslizante reinicia o controle automático, e ele volta a testar na hora. Os botões "Mais devagar" e "Mais rápido" seguram a escolha por 30 s antes de o automático voltar a testar.
 - A regra de travamento (8 s sem bloco novo corta 30%) continua. Depois dela o controle espera 30 s e volta a subir; antes, o teto gravado impedia.
+
+## Lateral do envio no desktop (17/12/2026)
+
+Pedido do Eduardo: a lateral tinha texto demais e rolagem demais.
+
+- [x] Nova ordem (só em telas a partir de 951 px): status, progresso e velocidade, botões Transmitir e Mostrar QR lado a lado, arquivo, opções, vídeo → prints/áudio, Supabase e sala, conexão, rodapé
+- [x] Escondidos na lateral do desktop por repetirem outro controle: "Escolher novo arquivo" (o seletor de arquivo faz o mesmo), "Enviar só o áudio de um vídeo" (o painel "Vídeo → prints ou somente áudio" faz o mesmo), a linha de partes internas, "*Inclui repetições" e a frase do receptor que repete o aviso
+- [x] Texto do modo automático encurtado; espaços e alturas menores na lateral
+- [x] Celular e telas menores não mudam (todo o CSS novo fica em `@media(min-width:951px)` e só vale dentro de `.senderSidebar`)
+
+Medido no Chrome, janela de 1442 × 902, mesmo arquivo de 500 kB, versão anterior servida lado a lado:
+
+| Medida | Antes | Depois |
+|---|---|---|
+| Altura da lateral sem arquivo (espaço visível 796 px) | 993 px (rola) | 669 px (não rola) |
+| Altura da lateral com arquivo | 1.341 px (rola 545 px) | 973 px (rola 177 px) |
+| Onde fica o botão Transmitir | 897 px, abaixo da dobra | 499 px, visível |
+
+Print: `docs/farol4-lateral-depois-2026-12-17.png`. Os testes de navegador em `tests/*-browser.js` precisam do Playwright, que não está instalado nesta máquina; não rodaram.

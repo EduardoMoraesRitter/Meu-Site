@@ -117,3 +117,30 @@ button,summary,input,textarea,select,a{scroll-margin-block:16px 100px}
 .speedButtons{display:flex;gap:8px;margin-top:8px}.speedButtons .btn{flex:1;min-height:40px;padding:6px 8px;font-size:13px}.speedButtons .btn:disabled{opacity:.5;cursor:not-allowed}
 .speedControl .hint{margin:8px 0 0}.speedControl .hint:empty{display:none}.speedControl [data-advice=up]{color:var(--ok)}.speedControl [data-advice=down],.speedControl [data-advice=frame]{color:var(--accent)}
 #speedBadge{position:absolute;top:8px;left:8px;z-index:2;max-width:calc(100% - 16px);padding:4px 10px;border-radius:999px;background:rgba(0,0,0,.72);color:#fff;font-size:12px;font-weight:650;pointer-events:none}#speedBadge[data-advice=up]{color:#8ff0b8}#speedBadge[data-advice=down],#speedBadge[data-advice=frame]{color:#ffc857}
+
+/* Desktop sender sidebar (17/12/2026): main action near the top, less text, less scrolling.
+   Status and progress first, then the buttons, then the file, then the rest. */
+@media(min-width:951px){
+ .senderSidebar{gap:10px}
+ .senderSidebar .sendControls{display:contents}
+ .senderSidebar>.flowLine{order:1}
+ .senderSidebar>.sendProgress{order:2;padding:10px 0}
+ .senderSidebar .senderActions{order:3;flex-direction:row}
+ .senderSidebar .senderActions .btn{min-height:42px;padding:8px 10px}
+ .senderSidebar .filePicker{order:4}
+ .senderSidebar>.fileSummary{order:5;padding-top:0;border-top:0;gap:2px}
+ .senderSidebar .sendOptions{order:6;padding-top:4px}
+ .senderSidebar #videoPrintsPanel{order:7;border-top:1px solid var(--line)}
+ .senderSidebar>.linkStatus{order:8;border-top:1px solid var(--line);padding-top:10px;font-size:12px}
+ .senderSidebar>.connection{order:9}
+ .senderSidebar>footer{order:10}
+ /* Same file dialog and same video tools are already one click away. */
+ .senderSidebar #newSend,.senderSidebar #openAudioTools,.senderSidebar #partInfo,.senderSidebar .fileSummary small,.senderSidebar #peerStatus{display:none}
+ .senderSidebar .hint{margin:6px 0;line-height:1.45}
+ .senderSidebar summary,.senderSidebar .check{min-height:36px}
+ .senderSidebar .speedControl{margin-top:8px;padding-top:8px}
+ .senderSidebar .speedButtons .btn{min-height:34px}
+ .senderSidebar .filePicker .lab{margin-bottom:4px}
+ .senderSidebar input[type=file]::file-selector-button{min-height:38px;padding:6px 12px}
+ .senderSidebar #retryConnection{min-height:28px;padding:2px 0;font-size:12px}
+}
