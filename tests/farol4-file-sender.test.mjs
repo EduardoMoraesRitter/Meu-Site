@@ -23,5 +23,14 @@ test('empty file identity and maximum-file rejection',async()=>{
  const sender=await FileSender.create(new Blob([]),'empty');
  assert.equal(sender.meta.total,1);
  assert.equal(sender.meta.hash,createHash('sha256').digest('hex'));
- await assert.rejects(FileSender.create({size:100000001},'large'),/100 MB/);
+ await assert.rejects(FileSender.create({size:200000001},'large'),/200 MB/);
+});
+test('limit is 200 MB and the block count fits the smallest block',async()=>{
+ const {MAX_BYTES,MAX_BLOCKS,validMeta}=await import('../public/farol4/protocol.mjs');
+ assert.equal(MAX_BYTES,200_000_000);
+ const meta=bs=>({v:4,hash:'a'.repeat(64),id:'a'.repeat(64)+':'+bs,name:'x',size:MAX_BYTES,bs,total:Math.ceil(MAX_BYTES/bs)});
+ assert.ok(validMeta(meta(256)),'200 MB in 256-byte blocks');
+ assert.ok(validMeta(meta(880)),'200 MB in 880-byte blocks');
+ assert.ok(!validMeta({...meta(880),size:MAX_BYTES+1,total:Math.ceil((MAX_BYTES+1)/880)}),'one byte over is refused');
+ assert.ok(MAX_BLOCKS>=Math.ceil(MAX_BYTES/256));
 });

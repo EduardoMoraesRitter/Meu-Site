@@ -199,6 +199,15 @@ No desktop, o QR ocupa quase toda a altura e as informações ficam na lateral. 
 
 O receptor mostra bytes/MB recebidos, tempo total desde o primeiro bloco, tempo com a câmera ativa em recepção e tempo em pausas/interrupções. O tempo total inclui o intervalo entre fechar e reabrir a página; a recepção ativa exclui pausa, câmera desligada e página oculta. Câmera ligada sem novos blocos ainda conta como tempo de recepção ativa. A contagem é persistida junto ao progresso e congelada ao verificar a conclusão. Arquivos antigos não têm histórico retroativo; a interface informa essa limitação.
 
+## Arquivos de até 200 MB (18/12/2026)
+
+O limite subiu de 100 MB para 200.000.000 bytes. A forma de ler, guardar e conferir não mudou (ver a seção abaixo). O limite protege o tempo de transferência e o espaço do celular, não a memória.
+
+- Teste no Chrome (notebook, sem câmera): arquivo de 200 MB em blocos binários de 880 bytes, 227.273 blocos gravados no IndexedDB, retomada aos 25%, no máximo 2 páginas em memória, SHA-256 conferido, arquivo exportado idêntico e 1 byte acima do limite recusado. Hash no transmissor: 8,8 s. Gravar todos os blocos: 55,6 s.
+- Tempo de transmissão de 150 MB na conta da página: cerca de 1 h 27 min a 12 quadros/s, se o receptor ler todos os QR. Na taxa medida com câmera simulada (29,6 KB/s), cerca de 1 h 25 min. Com celular real deve ser mais.
+- Os dois aparelhos precisam abrir a versão nova. Uma página antiga recusa os metadados de arquivo acima de 100 MB.
+- Prints de vídeo e áudio extraído seguem o mesmo limite.
+
 ## Arquivos de até 100 MB (20/09/2026)
 
 O limite é 100.000.000 bytes. MP4 e outros arquivos são transmitidos sem conversão: o resultado é um único arquivo, idêntico ao original. Não são criados vídeos separados. O transmissor calcula o SHA-256 lendo fatias de até 1 MiB e lê somente os blocos necessários durante a transmissão.

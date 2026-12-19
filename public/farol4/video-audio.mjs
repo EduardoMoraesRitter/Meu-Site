@@ -1,4 +1,5 @@
-import {imagesZip} from './video-prints.mjs?v=20260920-5';
+import {imagesZip} from './video-prints.mjs?v=20261218-1';
+import {MAX_BYTES,MAX_LABEL} from './protocol.mjs?v=20261218-1';
 export async function videoAudio(file,{signal,onProgress=()=>{}}={}){
  const Audio=window.AudioContext||window.webkitAudioContext;
  if(!Audio||!window.MediaRecorder)throw Error('Este navegador não oferece extração de áudio. Tente Chrome ou Safari atualizado.');
@@ -21,7 +22,7 @@ export async function videoAudio(file,{signal,onProgress=()=>{}}={}){
    video.onloadedmetadata=async()=>{
     if(finished||recordingStarted)return;recordingStarted=true;
     if(!Number.isFinite(video.duration)||video.duration<=0){fail(Error('Duração inválida.'));return;}
-    if(video.duration*16000>95_000_000){fail(Error('Áudio muito longo para o limite de 100 MB. Escolha um vídeo menor.'));return;}
+    if(video.duration*16000>MAX_BYTES*.95){fail(Error(`Áudio muito longo para o limite de ${MAX_LABEL}. Escolha um vídeo menor.`));return;}
     clearTimeout(watchdog);
     try{
      recorder=new MediaRecorder(destination.stream,{mimeType:mime,audioBitsPerSecond:128000});

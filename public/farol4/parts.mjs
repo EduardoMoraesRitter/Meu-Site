@@ -1,4 +1,4 @@
-import {Sender,Receiver,validMeta,MAX_BYTES,b64,unb64,crc32,packBinaryBlock,parseBinaryBlock,fileTag,latin1} from './protocol.mjs?v=20261118-2';
+import {Sender,Receiver,validMeta,MAX_BYTES,MAX_LABEL,b64,unb64,crc32,packBinaryBlock,parseBinaryBlock,fileTag,latin1} from './protocol.mjs?v=20261218-1';
 export const READ_SIZE=1024*1024;
 export const PART_SIZE=8*1024*1024;
 async function hasher(){if(!globalThis.hashwasm?.createSHA256)throw Error('Verificador indisponível. Recarregue a página.');return globalThis.hashwasm.createSHA256();}
@@ -9,7 +9,7 @@ export async function hashFile(file,onProgress=()=>{}){
 }
 export class FileSender extends Sender{
  static async create(file,name,bs=400,onProgress,binary=false){
-  if(file.size>MAX_BYTES)throw Error('Limite: 100 MB por arquivo.');
+  if(file.size>MAX_BYTES)throw Error(`Limite: ${MAX_LABEL} por arquivo.`);
   if(bs>600&&!binary)throw Error('Blocos acima de 600 bytes só funcionam no formato binário.');
   const hash=await hashFile(file,onProgress),meta={v:4,id:`${hash}:${bs}`,hash,name:name.slice(0,180),size:file.size,bs,total:Math.max(1,Math.ceil(file.size/bs))};
   if(!validMeta(meta))throw Error('Arquivo ou tamanho de bloco inválido.');const sender=new FileSender(file,meta);sender.binary=!!binary;return sender;

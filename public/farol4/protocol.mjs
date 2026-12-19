@@ -1,6 +1,9 @@
 // Farol 4: numbered RGB blocks. No file contents are sent through Realtime.
-export const MAX_BYTES = 100_000_000;
-export const MAX_BLOCKS = 390625;
+// Raised from 100 MB on 18/12/2026. Files are read in slices and stored in 1 MiB pages, so the
+// limit guards transfer time and phone storage, not memory.
+export const MAX_BYTES = 200_000_000;
+export const MAX_LABEL = '200 MB';
+export const MAX_BLOCKS = Math.ceil(MAX_BYTES / 256); // smallest block size
 export const BATCH = 512;
 const enc = new TextEncoder();
 export function b64(bytes) {
@@ -56,7 +59,7 @@ export function validMeta(m) {
 }
 export class Sender {
   static async create(bytes,name,bs=400) {
-    if (!(bytes instanceof Uint8Array) || bytes.length>MAX_BYTES) throw Error('Limite: 100 MB por arquivo.');
+    if (!(bytes instanceof Uint8Array) || bytes.length>MAX_BYTES) throw Error(`Limite: ${MAX_LABEL} por arquivo.`);
     const hash=await digest(bytes);
     const meta={v:4,id:`${hash}:${bs}`,hash,name:name.slice(0,180),size:bytes.length,bs,total:Math.max(1,Math.ceil(bytes.length/bs))};
     if(!validMeta(meta)) throw Error('Configuração de blocos inválida.');
